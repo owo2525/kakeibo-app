@@ -1,0 +1,57 @@
+.app-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 32px 20px 48px;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.app-header h1 {
+  font-size: 2rem;
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.subtitle {
+  color: rgba(255, 255, 255, 0.8);
+  margin-top: 4px;
+  font-size: 0.95rem;
+}
+
+.month-selector {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.month-selector label {
+  color: #fff;
+  font-weight: 500;
+}
+
+.month-selector select {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  background: rgba(255, 255, 255, 0.95);
+  cursor: pointer;
+}
+
+.main-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.app-footer {
+  text-align: center;
+  margin-top: 32px;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.8rem;
+}

@@ -1,0 +1,35 @@
+<section class="list-section">
+  <h2 class="section-title">取引一覧</h2>
+
+  <div *ngIf="transactions.length === 0" class="empty-state">
+    <p>まだ取引がありません</p>
+    <p class="hint">上のフォームから収入・支出を登録してください</p>
+  </div>
+
+  <ul *ngIf="transactions.length > 0" class="transaction-list">
+    <li
+      *ngFor="let t of transactions"
+      class="transaction-item"
+      [class.income]="t.type === 'income'"
+    >
+      <div class="item-main">
+        <span class="date">{{ formatDate(t.date) }}</span>
+        <span class="category">{{ t.category }}</span>
+        <span *ngIf="t.memo" class="memo">{{ t.memo }}</span>
+      </div>
+      <div class="item-actions">
+        <span class="amount" [class.income]="t.type === 'income'">
+          {{ t.type === "expense" ? "-" : "+" }}{{ formatCurrency(t.amount) }}
+        </span>
+        <button
+          type="button"
+          class="delete-btn"
+          (click)="onDelete(t.id)"
+          title="削除"
+        >
+          ×
+        </button>
+      </div>
+    </li>
+  </ul>
+</section>

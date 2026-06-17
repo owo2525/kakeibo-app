@@ -1,0 +1,44 @@
+<div class="app-container">
+  <header class="app-header">
+    <h1>家計簿</h1>
+    <p class="subtitle">収支をシンプルに管理</p>
+  </header>
+
+  <div class="month-selector">
+    <label for="year">表示月</label>
+    <select id="year" [(ngModel)]="year" (ngModelChange)="onMonthChange()">
+      <option *ngFor="let y of [2024, 2025, 2026, 2027]" [value]="y">
+        {{ y }}年
+      </option>
+    </select>
+    <select id="month" [(ngModel)]="month" (ngModelChange)="onMonthChange()">
+      <option
+        *ngFor="let m of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]"
+        [value]="m"
+      >
+        {{ m }}月
+      </option>
+    </select>
+  </div>
+
+  <app-dashboard
+    [summary]="summary"
+    [year]="year"
+    [month]="month"
+  ></app-dashboard>
+
+  <main class="main-content">
+    <app-transaction-form
+      (submitted)="onTransactionSubmitted($event)"
+    ></app-transaction-form>
+    <app-transaction-list
+      [transactions]="transactions"
+      (delete)="onDelete($event)"
+    >
+    </app-transaction-list>
+  </main>
+
+  <footer class="app-footer">
+    <p>データはブラウザの localStorage に保存されます</p>
+  </footer>
+</div>

@@ -1,0 +1,67 @@
+<section class="form-section">
+  <h2 class="section-title">取引を追加</h2>
+  <form (ngSubmit)="onSubmit()" class="transaction-form">
+    <div class="type-toggle">
+      <button
+        type="button"
+        [class.active]="type === 'expense'"
+        class="toggle-btn expense"
+        (click)="type = 'expense'; onTypeChange()"
+      >
+        支出
+      </button>
+      <button
+        type="button"
+        [class.active]="type === 'income'"
+        class="toggle-btn income"
+        (click)="type = 'income'; onTypeChange()"
+      >
+        収入
+      </button>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="date">日付</label>
+        <input id="date" type="date" [(ngModel)]="date" name="date" required />
+      </div>
+      <div class="form-group">
+        <label for="category">カテゴリ</label>
+        <select id="category" [(ngModel)]="category" name="category">
+          <option *ngFor="let cat of categories" [value]="cat">
+            {{ cat }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="amount">金額（円）</label>
+        <input
+          id="amount"
+          type="number"
+          [(ngModel)]="amount"
+          name="amount"
+          min="1"
+          placeholder="1000"
+          required
+        />
+      </div>
+      <div class="form-group flex-grow">
+        <label for="memo">メモ</label>
+        <input
+          id="memo"
+          type="text"
+          [(ngModel)]="memo"
+          name="memo"
+          placeholder="任意のメモ"
+        />
+      </div>
+    </div>
+
+    <button type="submit" class="submit-btn" [class.income]="type === 'income'">
+      {{ type === "expense" ? "支出を登録" : "収入を登録" }}
+    </button>
+  </form>
+</section>

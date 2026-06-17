@@ -1,0 +1,17 @@
+<section class="dashboard">
+  <h2 class="dashboard-title">{{ year }}年{{ month }}月のサマリー</h2>
+  <div class="cards">
+    <div class="card income">
+      <span class="label">収入</span>
+      <span class="amount">{{ formatCurrency(summary.income) }}</span>
+    </div>
+    <div class="card expense">
+      <span class="label">支出</span>
+      <span class="amount">{{ formatCurrency(summary.expense) }}</span>
+    </div>
+    <div class="card balance" [ngClass]="balanceClass">
+      <span class="label">残高</span>
+      <span class="amount">{{ formatCurrency(summary.balance) }}</span>
+    </div>
+  </div>
+</section>
