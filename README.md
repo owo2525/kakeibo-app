@@ -1,7 +1,10 @@
 # 家計簿アプリ（Angular 9 + Docker）
 
 Node 12.x Angular 9.1で作成した家計簿アプリです。
+
 Docker環境でフロントエンドを起動できます。疑似DBを使用しているので、localhostに保存されます。
+
+tsconfig.jsonは永遠とバージョンを上げろと怒ってます。
 
 ---
 
@@ -25,6 +28,12 @@ Docker環境でフロントエンドを起動できます。疑似DBを使用し
 ---
 
 ## 起動方法
+
+### node_modulesをインストールする
+
+```bash
+npm install
+```
 
 ### Dockerで開発環境を立ち上げる
 
